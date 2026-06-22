@@ -15,9 +15,18 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import include,path
+from django.urls import include, path
+from django.conf import settings
+
+admin.site.site_header = "Mysite Administration"   # top-left header (replaces "Django administration")
+admin.site.site_title = "Mysite Admin"             # browser tab title
+admin.site.index_title = "Welcome to Mysite Admin" # dashboard page heading
 
 urlpatterns = [
-    path("polls/",include("polls.urls")),
+    path("polls/", include("polls.urls")),
     path('admin/', admin.site.urls),
 ]
+
+if not settings.TESTING:
+    from debug_toolbar.toolbar import debug_toolbar_urls
+    urlpatterns += debug_toolbar_urls()
